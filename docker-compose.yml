@@ -1,0 +1,53 @@
+version: "3.9"
+
+services:
+  rlhf-api:
+    build: .
+    container_name: rlhf-pipeline-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./checkpoints:/app/checkpoints
+    environment:
+      - PYTHONPATH=/app
+      - SFT_CHECKPOINT=/app/checkpoints/sft
+      - REWARD_CHECKPOINT=/app/checkpoints/reward
+      - PPO_CHECKPOINT=/app/checkpoints/ppo
+    restart: unless-stopped
+
+  rlhf-train-sft:
+    build: .
+    container_name: rlhf-train-sft
+    volumes:
+      - ./data:/app/data
+      - ./checkpoints:/app/checkpoints
+    environment:
+      - PYTHONPATH=/app
+    command: ["python", "src/main.py", "sft"]
+    profiles:
+      - training
+
+  rlhf-train-reward:
+    build: .
+    container_name: rlhf-train-reward
+    volumes:
+      - ./data:/app/data
+      - ./checkpoints:/app/checkpoints
+    environment:
+      - PYTHONPATH=/app
+    command: ["python", "src/main.py", "reward"]
+    profiles:
+      - training
+
+  rlhf-train-ppo:
+    build: .
+    container_name: rlhf-train-ppo
+    volumes:
+      - ./data:/app/data
+      - ./checkpoints:/app/checkpoints
+    environment:
+      - PYTHONPATH=/app
+    command: ["python", "src/main.py", "ppo"]
+    profiles:
+      - training

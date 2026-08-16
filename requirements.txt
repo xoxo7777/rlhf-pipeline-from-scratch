@@ -1,0 +1,13 @@
+torch==2.2.2
+transformers==4.40.0
+datasets==2.19.0
+tqdm==4.66.4
+numpy==1.26.4
+pydantic==2.7.1
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+httpx==0.27.0
+pytest==8.2.0
+pytest-asyncio==0.23.6
+PyYAML==6.0.1
+accelerate==0.30.0
